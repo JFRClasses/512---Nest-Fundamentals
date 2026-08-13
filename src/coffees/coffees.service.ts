@@ -1,5 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Coffee } from './entities/coffee.entity';
+import { CreateCoffee } from './dtos/create-coffee.dto';
+import { UpdateCoffee } from './dtos/update-coffee.dto';
 
 @Injectable()
 export class CoffeesService {
@@ -21,5 +23,36 @@ export class CoffeesService {
     }
 
     return coffee;
+  }
+  /* Spread Operator ...
+const newCoffee : Coffee = {
+      id: this.coffees.length + 1,
+      name: createCoffeeDto.name,
+      origin: createCoffeeDto.origin,
+      price: createCoffeeDto.price,
+    };
+
+*/
+  create(createCoffeeDto: CreateCoffee): Coffee {
+    const newCoffee: Coffee = {
+      id: this.coffees.length + 1,
+      ...createCoffeeDto,
+    };
+    this.coffees.push(newCoffee);
+    return newCoffee;
+  }
+
+  update(id: number, updateCoffeeDto: UpdateCoffee) {
+    const coffee = this.findOne(id);
+
+    const updatedCoffee: Coffee = {
+      id: coffee.id,
+      ...updateCoffeeDto,
+    };
+
+    const index = this.coffees.findIndex((item) => item.id === id);
+    this.coffees[index] = updatedCoffee;
+    return updatedCoffee;
+    // arreglo[4] = nuevo
   }
 }
